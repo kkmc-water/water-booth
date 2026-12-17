@@ -43,16 +43,22 @@ header p:first-of-type{margin-inline-end:90px}
 .btn b{display:block;font-size:18px}
 .btn small{display:block;font-size:14px;color:var(--soft);font-weight:500}
 .num{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:700;color:var(--ink)}
+.rep{cursor:default;align-items:flex-start}.rep .ic{margin-top:4px}
+.tel{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:44px;margin-top:6px;padding:6px 12px;border-radius:12px;background:light-dark(#FFF3EC,#2A2F5E);text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
+.tel:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 </style>
 <nav class="btns">
 <a class="btn" id="survey" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__trzF69UOE5ZRzlQUFdEOEtGTEFJNFZFV05FNU1VNC4u&amp;lang=ar-SA">
 <span class="ic" style="background:var(--sky)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span>
 <span><b data-t="s1">استبيان قصير</b><small data-t="s2">6 أسئلة • أقل من دقيقة</small></span>
 </a>
-<a class="btn" href="tel:0137874140">
+<div class="btn rep">
 <span class="ic" style="background:var(--leak)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3.4 4.1 6 7.6 6 11.1a6 6 0 0 1-12 0c0-3.5 2.6-7 6-11.1z"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg></span>
-<span><b data-t="r1">أبلغ عن تسرب</b><small><span data-t="r2">عمليات الأمن الصناعي</span> <span class="num">013 787 4140</span></small></span>
-</a>
+<span style="flex:1"><b data-t="r1">أبلغ عن تسرب</b>
+<a class="tel" href="tel:0137873008"><span data-t="r2">طلبات المباني</span><span class="num">013 787 3008</span></a>
+<a class="tel" href="tel:0137874140"><span data-t="r3">طلبات المرافق العامة</span><span class="num">013 787 4140</span></a>
+</span>
+</div>
 <a class="btn" href="#materials">
 <span class="ic" style="background:var(--mat)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
 <span><b data-t="m1">مواد الحملة</b><small data-t="m2">الملصقات بالعربية والإنجليزية</small></span>
@@ -100,7 +106,7 @@ footer img{height:44px;border-radius:8px}
 const P={ar:['ar-roles','ar-visible-sign','ar-inspection','ar-choice','ar-leak-service','ar-leak-service-2'],en:['en-together','en-damp-walls','en-inspections','en-choose-smart','en-leak-service','en-leak-service-2']};
 const $=i=>document.getElementById(i),sec=$('materials'),grid=$('grid'),lb=$('lb'),lbi=$('lbi');
 let lang='ar';
-const T={en:{org:'Water Efficiency & Rationalization Office • Winter Festival',h1:'Welcome to Water Efficiency & Conservation',sub:'Choose an option. The survey takes less than a minute.',s1:'Short survey',s2:'6 questions • under a minute',r1:'Report a leak',r2:'Industrial Security Operations',m1:'Campaign materials',m2:'Posters in Arabic and English',m3:'Tap a poster to enlarge it; long-press to save it.',f:'Every drop we save'}};
+const T={en:{org:'Water Efficiency & Rationalization Office • Winter Festival',h1:'Welcome to Water Efficiency & Conservation',sub:'Choose an option. The survey takes less than a minute.',s1:'Short survey',s2:'6 questions • under a minute',r1:'Report a leak',r2:'Building requests',r3:'Public facilities requests',m1:'Campaign materials',m2:'Posters in Arabic and English',m3:'Tap a poster to enlarge it; long-press to save it.',f:'Every drop we save'}};
 const F={ar:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__trzF69UOE5ZRzlQUFdEOEtGTEFJNFZFV05FNU1VNC4u&lang=ar-SA',en:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__trzF69UOEwxQTMzSTMwMFlFRzFGQUZSU0k1SzBOMC4u&lang=en-US'};
 const AR={};document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);T.ar=AR;
 let ui='ar';try{ui=localStorage.getItem('ui')||(new URLSearchParams(location.search).get('lang')==='en'?'en':'ar')}catch(e){}
