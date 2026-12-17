@@ -31,7 +31,7 @@ header p:first-of-type{margin-inline-end:90px}
 <header>
 <button id="lang" lang="en">English</button>
 <p data-t="org">مكتب كفاءة وترشيد المياه • المهرجان الشتوي</p>
-<h1 data-t="h1">أهلاً بك في ركن ترشيد المياه</h1>
+<h1 data-t="h1">أهلاً وسهلاً بك في كفاءة وترشيد المياه</h1>
 <p class="sub" data-t="sub">اختر ما تريد، ولا يستغرق الاستبيان أكثر من دقيقة.</p>
 </header>
 
@@ -100,7 +100,7 @@ footer img{height:44px;border-radius:8px}
 const P={ar:['ar-roles','ar-visible-sign','ar-inspection','ar-choice','ar-leak-service','ar-leak-service-2'],en:['en-together','en-damp-walls','en-inspections','en-choose-smart','en-leak-service','en-leak-service-2']};
 const $=i=>document.getElementById(i),sec=$('materials'),grid=$('grid'),lb=$('lb'),lbi=$('lbi');
 let lang='ar';
-const T={en:{org:'Water Efficiency & Rationalization Office • Winter Festival',h1:'Welcome to the Water Conservation Booth',sub:'Choose an option. The survey takes less than a minute.',s1:'Short survey',s2:'6 questions • under a minute',r1:'Report a leak',r2:'Industrial Security Operations',m1:'Campaign materials',m2:'Posters in Arabic and English',m3:'Tap a poster to enlarge it; long-press to save it.',f:'Every drop we save'}};
+const T={en:{org:'Water Efficiency & Rationalization Office • Winter Festival',h1:'Welcome to Water Efficiency & Conservation',sub:'Choose an option. The survey takes less than a minute.',s1:'Short survey',s2:'6 questions • under a minute',r1:'Report a leak',r2:'Industrial Security Operations',m1:'Campaign materials',m2:'Posters in Arabic and English',m3:'Tap a poster to enlarge it; long-press to save it.',f:'Every drop we save'}};
 const F={ar:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__trzF69UOE5ZRzlQUFdEOEtGTEFJNFZFV05FNU1VNC4u&lang=ar-SA',en:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__trzF69UOEwxQTMzSTMwMFlFRzFGQUZSU0k1SzBOMC4u&lang=en-US'};
 const AR={};document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);T.ar=AR;
 let ui='ar';try{ui=localStorage.getItem('ui')||(new URLSearchParams(location.search).get('lang')==='en'?'en':'ar')}catch(e){}
